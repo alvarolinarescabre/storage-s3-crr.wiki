@@ -217,30 +217,7 @@ aws s3api head-object --bucket $DEST_BUCKET_NAME --key generales/normal.txt --re
 
 Debería verse `generales/normal.txt` con clase `STANDARD_IA` y `criticos/importante.txt` con clase `STANDARD` — confirmando que cada regla aplicó su propia clase de destino correctamente.
 
-## Paso 5: El matiz clave — qué NO se replica automáticamente
-
-Esto es fundamental de entender, porque genera sorpresas en producción real.
-
-**5.1 — Los objetos existentes ANTES de activar CRR no se replican retroactivamente.** Solo se replican objetos subidos **después** de que la regla esté activa. (Existe **S3 Batch Replication** como mecanismo aparte para replicar contenido histórico, no cubierto por CRR estándar.)
-
-**5.2 — Prueba del comportamiento con delete markers:**
-
-```bash
-# Borra el objeto en origen
-aws s3 rm s3://$ORIGIN_BUCKET/generales/normal.txt
-
-# Verifica en destino - por defecto, los delete markers se pueden replicar o no segun configuracion
-aws s3 ls s3://$DEST_BUCKET_NAME/ --region eu-central-1
-```
-
-Cuando `DeleteMarkerReplication` no se especifica, el comportamiento puede variar — en esta plantilla no se define explícitamente, lo cual es un buen punto de discusión: en configuraciones de producción **sí conviene declararlo explícitamente** para no depender de comportamiento implícito:
-
-```yaml
-            DeleteMarkerReplication:
-              Status: 'Enabled'  # o 'Disabled', segun el caso de uso
-```
-
-## Paso 6: Limpieza
+## Paso 5: Limpieza
 
 > ⚠️ Limpia primero el contenido de ambos buckets (versiones + delete markers), luego los stacks — y en el orden correcto (origen antes que destino, para evitar problemas si CRR intenta escribir durante el borrado).
 
