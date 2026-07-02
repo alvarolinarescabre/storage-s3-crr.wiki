@@ -67,7 +67,7 @@ Outputs:
 Despliega esto en **`eu-central-1`** (Frankfurt), como región destino distinta a la habitual (`eu-west-1`):
 
 ```bash
-aws cloudformation deploy --template-file practica7-destino.yaml --stack-name Practica7-CRR-Destino --region eu-central-1 --parameter-overrides BucketNameSuffix=$(date +%s)
+aws cloudformation deploy --template-file practica7-destino.yaml --stack-name Practica7-CRR-Destino --region eu-central-1 --capabilities CAPABILITY_NAMED_IAM --parameter-overrides BucketNameSuffix=$(date +%s)
 ```
 
 Guarda el ARN del bucket destino:
@@ -178,7 +178,7 @@ Outputs:
 Despliega esta segunda plantilla en la región habitual:
 
 ```bash
-aws cloudformation deploy --template-file practica7-origen.yaml --stack-name Practica7-CRR-Origen --region eu-west-1 --parameter-overrides BucketNameSuffix=$(date +%s) DestinationBucketArn=$DEST_BUCKET_ARN
+aws cloudformation deploy --template-file practica7-origen.yaml --stack-name Practica7-CRR-Origen --region eu-west-1 --capabilities CAPABILITY_NAMED_IAM --parameter-overrides BucketNameSuffix=$(date +%s) DestinationBucketArn=$DEST_BUCKET_ARN
 ```
 
 > ⚠️ Usa el **mismo sufijo** que en el bucket destino si se quieren nombres coherentes, o ajusta `BucketNameSuffix` según convenga — solo hay que asegurarse de que `DestinationBucketArn` apunte correctamente al bucket creado en el paso anterior.
