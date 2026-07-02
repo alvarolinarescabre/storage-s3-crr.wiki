@@ -147,21 +147,21 @@ Resources:
         ServerSideEncryptionConfiguration:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: 'AES256'
-      ReplicationConfiguration:
+        ReplicationConfiguration:
         Role: !GetAtt ReplicationRole.Arn
         Rules:
-          - Id: 'ReplicarTodoHaciaDestino'
-            Status: 'Enabled'
-            Prefix: ''
-            Destination:
-              Bucket: !Ref DestinationBucketArn
-              StorageClass: 'STANDARD_IA'
-          - Id: 'ReplicarSoloDocumentosCriticos'
+          - Id: 'ReplicarDocumentosCriticos'
             Status: 'Enabled'
             Prefix: 'criticos/'
             Destination:
               Bucket: !Ref DestinationBucketArn
               StorageClass: 'STANDARD'
+          - Id: 'ReplicarDocumentosGenerales'
+            Status: 'Enabled'
+            Prefix: 'generales/'
+            Destination:
+              Bucket: !Ref DestinationBucketArn
+              StorageClass: 'STANDARD_IA'
 
 Outputs:
   OriginBucketName:
