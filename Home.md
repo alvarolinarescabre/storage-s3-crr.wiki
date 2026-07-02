@@ -212,10 +212,10 @@ Se verá `PENDING` al principio y `COMPLETED` una vez replicado. Espera unos seg
 ```bash
 aws s3 ls s3://$DEST_BUCKET_NAME/ --region eu-central-1
 
-aws s3api head-object --bucket $DEST_BUCKET_NAME --key normal.txt --region eu-central-1 --query "{Clase:StorageClass}"
+aws s3api head-object --bucket $DEST_BUCKET_NAME --key generales/normal.txt --region eu-central-1 --query "{Clase:StorageClass}"
 ```
 
-Debería verse `normal.txt` con clase `STANDARD_IA` y `criticos/importante.txt` con clase `STANDARD` — confirmando que cada regla aplicó su propia clase de destino correctamente.
+Debería verse `generales/normal.txt` con clase `STANDARD_IA` y `criticos/importante.txt` con clase `STANDARD` — confirmando que cada regla aplicó su propia clase de destino correctamente.
 
 ## Paso 5: El matiz clave — qué NO se replica automáticamente
 
