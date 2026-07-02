@@ -191,7 +191,7 @@ ORIGIN_BUCKET=$(aws cloudformation describe-stacks --stack-name Practica7-CRR-Or
 echo "Contenido de prueba CRR" > archivo-crr.txt
 
 # Sube un objeto normal (va a la regla general, replica a STANDARD_IA)
-aws s3 cp archivo-crr.txt s3://$ORIGIN_BUCKET/normal.txt
+aws s3 cp archivo-crr.txt s3://$ORIGIN_BUCKET/generales/normal.txt
 
 # Sube un objeto "critico" (va a la regla especifica, replica a STANDARD)
 aws s3 cp archivo-crr.txt s3://$ORIGIN_BUCKET/criticos/importante.txt
@@ -202,7 +202,7 @@ aws s3 cp archivo-crr.txt s3://$ORIGIN_BUCKET/criticos/importante.txt
 CRR **no es instantáneo** — puede tardar desde segundos hasta minutos (AWS ofrece **S3 Replication Time Control**, con SLA de 15 minutos, como opción de pago aparte si se necesita garantía de tiempo). Verifica el estado:
 
 ```bash
-aws s3api head-object --bucket $ORIGIN_BUCKET --key normal.txt --query "ReplicationStatus"
+aws s3api head-object --bucket $ORIGIN_BUCKET --key generales/normal.txt --query "ReplicationStatus"
 ```
 
 Se verá `PENDING` al principio y `COMPLETED` una vez replicado. Espera unos segundos y repite el comando.
