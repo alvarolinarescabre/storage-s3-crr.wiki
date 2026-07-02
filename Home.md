@@ -147,7 +147,7 @@ Resources:
         ServerSideEncryptionConfiguration:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: 'AES256'
-        ReplicationConfiguration:
+      ReplicationConfiguration:
         Role: !GetAtt ReplicationRole.Arn
         Rules:
           - Id: 'ReplicarDocumentosCriticos'
