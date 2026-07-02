@@ -227,7 +227,7 @@ Esto es fundamental de entender, porque genera sorpresas en producción real.
 
 ```bash
 # Borra el objeto en origen
-aws s3 rm s3://$ORIGIN_BUCKET/normal.txt
+aws s3 rm s3://$ORIGIN_BUCKET/generales/normal.txt
 
 # Verifica en destino - por defecto, los delete markers se pueden replicar o no segun configuracion
 aws s3 ls s3://$DEST_BUCKET_NAME/ --region eu-central-1
